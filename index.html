@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Brothers Cafe | Order Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="intro-loader" id="introLoader" aria-label="Two Brothers Cafe loading">
+    <div class="intro-mark">
+      <img src="assets/logo.png" alt="Two Brothers Cafe logo" />
+    </div>
+    <div class="intro-title">Two Brothers Cafe</div>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Two Brothers Cafe home">
+        <span class="logo-orbit">
+          <img src="assets/logo.png" alt="Two Brothers Cafe logo" />
+        </span>
+        <span>
+          <strong>Two Brothers</strong>
+          <small>Good Food | Good Mood | Good Company</small>
+        </span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#menu">Menu</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#admin">Admin</a>
+      </nav>
+
+      <button class="cart-pill" id="cartToggle" type="button" aria-label="Open cart">
+        <span class="cart-icon">Cart</span>
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <div class="logo-stage">
+            <img src="assets/logo.png" alt="Two Brothers Cafe animated logo" />
+          </div>
+          <p class="eyebrow">Table ordering system</p>
+          <h1>Two Brothers Cafe</h1>
+          <p class="hero-copy">A polished customer ordering panel with a live staff dashboard, inspired by the cafe's black, orange, off-white packaging style.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu" id="orderFoodBtn">Order Food</a>
+            <a class="btn btn-secondary" href="#admin">Admin Panel</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band" id="menu">
+        <div class="section-heading">
+          <p class="eyebrow">Browse Menu</p>
+          <h2>Choose a category and add items</h2>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs" aria-label="Food categories"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <section class="section checkout-section" id="checkout">
+        <div class="section-heading">
+          <p class="eyebrow">Checkout</p>
+          <h2>Confirm table order</h2>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="order-summary">
+            <h3>Selected Food Items</h3>
+            <div id="checkoutItems" class="checkout-items empty-state">Your cart is empty.</div>
+            <div class="total-row">
+              <span>Total Amount</span>
+              <strong id="checkoutTotal">Rs. 0</strong>
+            </div>
+          </div>
+
+          <form class="checkout-form" id="checkoutForm">
+            <label>
+              Customer Name <span>Optional</span>
+              <input id="customerName" type="text" placeholder="Your name" autocomplete="name" />
+            </label>
+            <label>
+              Table Number
+              <input id="tableNumber" type="number" min="1" placeholder="Please enter your table number for food serving." required />
+            </label>
+            <button class="btn btn-primary full-width" type="submit">Place Order</button>
+            <p class="form-note" id="orderMessage" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section admin-section" id="admin">
+        <div class="section-heading">
+          <p class="eyebrow">Owner / Staff Section</p>
+          <h2>Admin panel</h2>
+        </div>
+
+        <form class="admin-login" id="adminLoginForm">
+          <h3>Staff Login</h3>
+          <label>
+            Email
+            <input id="adminUser" type="email" placeholder="Staff email" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password" required />
+          </label>
+          <button class="btn btn-primary full-width" type="submit">Login</button>
+          <p class="form-note" id="adminLoginMessage" role="status"></p>
+        </form>
+
+        <div class="admin-panel hidden" id="adminPanel">
+          <div class="admin-panel-header">
+            <div>
+              <p class="eyebrow">Live incoming orders</p>
+              <h3>Order management</h3>
+            </div>
+            <button class="btn btn-secondary" id="adminLogoutBtn" type="button">Logout</button>
+          </div>
+
+          <div class="admin-toolbar">
+            <button class="btn btn-secondary" id="seedOrderBtn" type="button">Add Demo Order</button>
+            <button class="btn btn-danger" id="clearHistoryBtn" type="button">Clear Today's History</button>
+          </div>
+
+          <div class="orders-board" id="ordersBoard"></div>
+
+          <div class="order-history">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">Daily order record</p>
+                <h3>Order history</h3>
+              </div>
+              <strong id="historyTotal">Rs. 0</strong>
+            </div>
+            <div class="orders-board" id="historyBoard"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h2>Cart</h2>
+      <button class="icon-btn" id="closeCart" type="button" aria-label="Close cart">x</button>
+    </div>
+    <div id="cartItems" class="cart-items empty-state">No items selected yet.</div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+      <a class="btn btn-primary full-width" href="#checkout" id="checkoutBtn">Checkout</a>
+    </div>
+  </aside>
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
